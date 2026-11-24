@@ -22,7 +22,7 @@ if __name__ == "__main__":
 				logging.info("Processing patrol action id %s", change['log_id'])
 				conn = toolforge.connect('cswiki', cluster='analytics')
 				with conn.cursor() as cur:
-					cur.execute('select rc_id from recentchanges join revision on rev_id=rc_this_oldid where rev_page=(select log_page from logging where log_id=%s) and rc_patrolled=0 and rc_new=0;', change['log_id'])
+					cur.execute('select rc_id from recentchanges join revision on rev_id=rc_this_oldid where rev_page=(select log_page from logging where log_id=%s) and rc_patrolled=0 and rc_source!="mw.new";', change['log_id'])
 					data = cur.fetchall()
 				for row in data:
 					logging.info("Marking revision %s as patrolled", int(row[0]))
