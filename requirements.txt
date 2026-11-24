@@ -3,3 +3,4 @@ requests-oauthlib
 PyMySQL
 sseclient
 czech-sort
+requests-sse
