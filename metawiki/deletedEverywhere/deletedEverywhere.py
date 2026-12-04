@@ -50,7 +50,7 @@ for speedy_item in speedy_items:
 	if is_closed:
 		continue # do not process closed wikis
 
-	conn = toolforge.connect(dbname)
+	conn = toolforge.connect(dbname, extension='links' if dbname == 'commonswiki' else None)
 	with conn.cursor() as cur:
 		cur.execute('select count(*) from categorylinks join linktarget on lt_id=cl_target_id where lt_namespace=14 and lt_title=%s', cat)
 		numOfItems = cur.fetchall()[0][0]
