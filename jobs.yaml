@@ -101,8 +101,8 @@
   schedule: "42 16 1 * *"
   emails: onfailure
 - name: archivebot
-  command: ~/venv/bin/python3 ~/pwb/scripts/archivebot.py Archivace
-  image: python3.13
+  command: "pwb -family:wikipedia -lang:cs archivebot Archivace"
+  image: tool-pywikibot/pywikibot-scripts-stable:latest
   schedule: "14 22 * * 1"
   emails: onfailure
 - name: did-you-know
