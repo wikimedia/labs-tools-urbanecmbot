@@ -40,7 +40,7 @@ for speedy_item in speedy_items:
 
 	conn = toolforge.connect('meta')
 	with conn.cursor() as cur:
-		cur.execute('select url, is_closed from wiki where dbname=%s', speedy_item[0].decode('utf-8'))
+		cur.execute('select url, is_closed from wiki where dbname=%s', (speedy_item[0].decode('utf-8'),))
 		data = cur.fetchall()
 		if len(data) == 0:
 			# wiki is not yet in toolforge's database, skipping
@@ -52,7 +52,7 @@ for speedy_item in speedy_items:
 
 	conn = toolforge.connect(dbname, extension='links' if dbname == 'commonswiki' else None)
 	with conn.cursor() as cur:
-		cur.execute('select count(*) from categorylinks join linktarget on lt_id=cl_target_id where lt_namespace=14 and lt_title=%s', cat)
+		cur.execute('select count(*) from categorylinks join linktarget on lt_id=cl_target_id where lt_namespace=14 and lt_title=%s', (cat, ))
 		numOfItems = cur.fetchall()[0][0]
 	if numOfItems == 0:
 		# nothing to delete, do not include
