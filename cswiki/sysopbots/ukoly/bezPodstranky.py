@@ -22,7 +22,7 @@ for row in data:
 	text = re.sub(r'{{Úkoly\|?[\d]*}}', '', text, flags=re.IGNORECASE)
 	print(page)
 	if text.strip() == '':
-		page.delete(reason=u"Robot: Úkoly vyřešeny", prompt=False)
+		page.delete(summary=u"Robot: Úkoly vyřešeny", prompt=False)
 	else:
 		page.text = text
 		page.save('Robot: Odebrání šablony úkoly', force=True)

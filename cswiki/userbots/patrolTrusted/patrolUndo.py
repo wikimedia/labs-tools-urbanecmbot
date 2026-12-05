@@ -4,7 +4,7 @@
 import logging
 import pywikibot
 
-from datetime import timedelta, datetime
+from datetime import timedelta, datetime, UTC
 
 logging.basicConfig(filename='/data/project/urbanecmbot/logs/patrolUndo.log', level=logging.DEBUG, format='%(asctime)s %(levelname)s:%(message)s')
 
@@ -14,7 +14,7 @@ site = pywikibot.Site()
 
 minutes = int(args[0]) if args and args[0].isdigit() else 3600
 
-start = datetime.utcnow() - timedelta(minutes=minutes)
+start = datetime.now(UTC) - timedelta(minutes=minutes)
 starttime = start.strftime('%Y%m%d%H%M%S')
 
 for rev in site.recentchanges(start=starttime, bot=False, patrolled=False, reverse=True, tag='mw-reverted'):

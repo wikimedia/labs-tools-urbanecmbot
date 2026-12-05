@@ -17,4 +17,4 @@ for row in data:
 		print('INFO: Skipping %s' % page.title())
 		continue
 
-	page.delete(reason='Robot: Smazání šablony úkoly bez příslušné nadstránky', prompt=False)
+	page.delete(summary='Robot: Smazání šablony úkoly bez příslušné nadstránky', prompt=False)

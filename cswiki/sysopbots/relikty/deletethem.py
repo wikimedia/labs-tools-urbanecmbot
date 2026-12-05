@@ -30,4 +30,4 @@ for row in data:
 	if not page.exists():
 		print('Skipping %s, already deleted' % page.title())
 		continue
-	page.delete(reason=u"Robot: Relikt po přesunu", mark=True, prompt=False)
+	page.delete(summary=u"Robot: Relikt po přesunu", mark=True, prompt=False)

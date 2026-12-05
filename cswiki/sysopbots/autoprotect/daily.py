@@ -27,4 +27,4 @@ expiry = d + datetime.timedelta(days=1)
 page_title = u"Wikipedie:Vybraná výročí dne/%d. %s" % (day, month)
 page = pywikibot.Page(site, page_title)
 if page.exists():
-	page.protect(reason='automatizovany zamek neceho dne', protections={'edit': 'autoconfirmed', 'move': 'sysop'}, expiry=expiry.strftime('%Y-%m-%d 07:00:00'))
+	page.protect(summary='automatizovany zamek neceho dne', protections={'edit': 'autoconfirmed', 'move': 'sysop'}, expiry=expiry.strftime('%Y-%m-%d 07:00:00'))

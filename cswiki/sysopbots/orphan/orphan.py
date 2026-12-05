@@ -34,4 +34,4 @@ for row in data:
 		summary = 'Robot: Osiřelá stránka s úkoly'
 	if '{{svolení autora' in page.text.lower():
 		summary += ' [obsahuje svolení autora]'
-	page.delete(reason=summary, mark=True, prompt=False)
+	page.delete(summary=summary, mark=True, prompt=False)
