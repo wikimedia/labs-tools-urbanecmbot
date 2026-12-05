@@ -61,8 +61,8 @@
   schedule: "59 8 * * *"
   emails: onfailure
 - name: badprotecttemplates
-  command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/badProtectTemplates/badprotecttemplates.sh
-  image: python3.13
+  command: "pwb -family:wikipedia -lang:cs blockpageschecker -catr:'Údržba:Stránky s chybným použitím šablony o zamčení' -ns:0 -always"
+  image: tool-pywikibot/pywikibot-scripts-stable:latest
   schedule: "26 3 * * *"
   emails: onfailure
 - name: ukoly-add-priority
