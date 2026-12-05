@@ -165,11 +165,6 @@
   image: python3.13
   schedule: "13 * * * *"
   emails: onfailure
-- name: purge-merch-end
-  command: bash /data/project/urbanecmbot/11bots/metawiki/purgeMerchEnd/purgeMerchEnd.sh
-  image: python3.13
-  schedule: "13 * * * *"
-  emails: onfailure
 - name: empty-talkpages
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/emptyTalkpages/emptyTalkpages.sh
   image: python3.13
