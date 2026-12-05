@@ -1,19 +1,18 @@
 #!/usr/bin/env python
 #-*- coding: utf-8 -*-
 
-from datetime import datetime
 import toolforge
 import pywikibot
 conn = toolforge.connect('cswiki')
 site = pywikibot.Site()
 
-page = pywikibot.Page(site, u"Wikipedie:Pískoviště")
-if (datetime.utcnow() - page.editTime()).seconds / 60 / 60 > 2:
+page = pywikibot.Page(site, "Wikipedie:Pískoviště")
+if (pywikibot.Timestamp.nowutc(with_tz=False) - page.latest_revision.timestamp).total_seconds() / 60 / 60 > 2:
 	page.text = open('/data/project/urbanecmbot/11bots/cswiki/userbots/cleanSandbox/vzor.txt').read()
 	page.save('Robot: Úhrab pískoviště')
 
-page = pywikibot.Page(site, u"Šablona:Test")
-if (datetime.utcnow() - page.editTime()).seconds / 60 / 60 > 8:
+page = pywikibot.Page(site, "Šablona:Test")
+if (pywikibot.Timestamp.nowutc(with_tz=False) - page.latest_revision.timestamp).total_seconds() / 60 / 60 > 8:
 	page.text = open('/data/project/urbanecmbot/11bots/cswiki/userbots/cleanSandbox/vzor_sablona.txt').read()
 	page.save('Robot: Úhrab pískoviště')
 
