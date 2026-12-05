@@ -4,3 +4,4 @@ PyMySQL
 sseclient
 czech-sort
 requests-sse
+lxml
