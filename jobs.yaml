@@ -211,7 +211,7 @@
   schedule: "13 14 * * *"
   emails: onfailure
 - name: cswiki-broken-redirects
-  command: ~/bin/sysopbot ~/pwb/scripts/redirect.py -delete -always br
+  command: ~/bin/sysopbot ~/pwb/pwb.py redirect -delete -always br
   image: python3.13
   emails: onfailure
   schedule: "56 10 * * 3"
