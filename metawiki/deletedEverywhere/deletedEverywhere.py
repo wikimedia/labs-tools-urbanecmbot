@@ -50,13 +50,16 @@ for speedy_item in speedy_items:
 	if is_closed:
 		continue # do not process closed wikis
 
-	conn = toolforge.connect(dbname, extension='links' if dbname == 'commonswiki' else None)
-	with conn.cursor() as cur:
-		cur.execute('select count(*) from categorylinks join linktarget on lt_id=cl_target_id where lt_namespace=14 and lt_title=%s', (cat, ))
-		numOfItems = cur.fetchall()[0][0]
-	if numOfItems == 0:
-		# nothing to delete, do not include
-		continue
+	try:
+		conn = toolforge.connect(dbname, extension='links' if dbname == 'commonswiki' else None)
+		with conn.cursor() as cur:
+			cur.execute('select count(*) from categorylinks join linktarget on lt_id=cl_target_id where lt_namespace=14 and lt_title=%s', (cat, ))
+			numOfItems = cur.fetchall()[0][0]
+		if numOfItems == 0:
+			# nothing to delete, do not include
+			continue
+	except Exception:
+		numOfItems = '(error)'
 
 	numOfSysops = sysopData.get(dbname, 0)
 
@@ -67,9 +70,13 @@ for speedy_item in speedy_items:
 	result += "|%s\n" % speedy_item[0].decode('utf-8')
 	result += "|{{subst:formatnum:%d}}\n" % numOfSysops
 	result += "|[%s/wiki/%s %s]\n" % (url, speedy_item[1].decode('utf-8').replace(' ', '_'), speedy_item[1].decode('utf-8'))
-	result += "|{{subst:formatnum:%d}}\n" % numOfItems
+	if isinstance(numOfItems, int):
+		result += "|{{subst:formatnum:%d}}\n" % numOfItems
+	else:
+		result += "|%s\n" % numOfItems
 	resultCSV += '\t'.join([speedy_item[0].decode('utf-8'), str(numOfSysops), speedy_item[1].decode('utf-8'), str(numOfItems), str(dbname in non_gs_wikis)])
-	totalCSD += numOfItems
+	if isinstance(numOfItems, int):
+		totalCSD += numOfItems
 
 with open('/data/project/urbanecmbot/public_html/deleted-everywhere/data-%s.tsv' % datetime.now().strftime('%Y%m%d%H%M%S'), 'w') as f:
 	f.write(resultCSV)
