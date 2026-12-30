@@ -9,12 +9,28 @@ import datetime
 import toolforge
 import time
 import simplejson as json
+from requests.adapters import HTTPAdapter
+
+# Connect timeout and read timeout for HTTP requests, in seconds.
+HTTP_TIMEOUT = (10, 300)
+
+
+class TimeoutHTTPAdapter(HTTPAdapter):
+	"""Use HTTP_TIMEOUT for each request that does not set a timeout."""
+
+	def send(self, request, **kwargs):
+		if kwargs.get('timeout') is None:
+			kwargs['timeout'] = HTTP_TIMEOUT
+		return super().send(request, **kwargs)
+
 
 # Init
 site = pywikibot.Site()
 conn = toolforge.connect('cswiki')
 s = requests.Session()
 s.headers.update({'User-Agent': 'User:UrbanecmBot (tools.urbanecmbot@toolforge.org)'})
+s.mount('https://', TimeoutHTTPAdapter())
+s.mount('http://', TimeoutHTTPAdapter())
 
 # Config
 CONFIG_PAGE = "Wikipedie:Automatická aktualizace nových článků portálu/konfigurace.json"
