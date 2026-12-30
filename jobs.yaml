@@ -84,7 +84,7 @@
   emails: onfailure
   timeout: *timeout_daily
 - name: badprotecttemplates
-  command: "pwb -family:wikipedia -lang:cs blockpageschecker -catr:'Údržba:Stránky s chybným použitím šablony o zamčení' -ns:0 -always"
+  command: "pwb -family:wikipedia -lang:cs blockpageschecker '-catr:Údržba:Stránky s chybným použitím šablony o zamčení' -ns:0 -always"
   image: tool-pywikibot/pywikibot-scripts-stable:latest
   schedule: "26 3 * * *"
   emails: onfailure
