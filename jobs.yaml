@@ -1,220 +1,274 @@
 # Toolforge Jobs declarations
 # https://wikitech.wikimedia.org/wiki/Help:Toolforge/Jobs_framework
+#
+# Each scheduled job has a timeout in seconds. The timeout depends on
+# the interval of the job:
+# - timeout_minutes (150): jobs that run every few minutes
+# - timeout_hourly (1800): jobs that run every 1 or 2 hours
+# - timeout_daily (3600): jobs that run each day
+# - timeout_weekly (3600): jobs that run each week or each month
+# Keep each timeout shorter than the interval of its jobs. Then a run
+# that does not stop cannot block the next run.
+# The first job of each group sets the value with "&name". The other
+# jobs use the value with "*name".
 - name: afd-announcer
   command: ~/bin/oznamovatelbot /data/project/urbanecmbot/11bots/cswiki/userbots/announcers/afd.py
   image: python3.13
   schedule: "*/5 * * * *"
   emails: onfailure
+  timeout: &timeout_minutes 150
 - name: spory-announcer
   command: ~/bin/oznamovatelbot /data/project/urbanecmbot/11bots/cswiki/userbots/announcers/spory.py
   image: python3.13
   schedule: "*/5 * * * *"
   emails: onfailure
+  timeout: *timeout_minutes
 - name: zops-announcer
   command: ~/bin/oznamovatelbot /data/project/urbanecmbot/11bots/cswiki/userbots/announcers/zops.py
   image: python3.13
   schedule: "*/5 * * * *"
   emails: onfailure
+  timeout: *timeout_minutes
 - name: par-announcer
   command: ~/bin/oznamovatelbot /data/project/urbanecmbot/11bots/cswiki/userbots/announcers/par.py
   image: python3.13
   schedule: "*/5 * * * *"
   emails: onfailure
+  timeout: *timeout_minutes
 - name: zok-announcer
   command: ~/bin/oznamovatelbot /data/project/urbanecmbot/11bots/cswiki/userbots/announcers/zok.py
   image: python3.13
   schedule: "*/5 * * * *"
   emails: onfailure
+  timeout: *timeout_minutes
 - name: nnc-announcer
   command: ~/bin/oznamovatelbot /data/project/urbanecmbot/11bots/cswiki/userbots/announcers/nnc.py
   image: python3.13
   schedule: "*/5 * * * *"
   emails: onfailure
+  timeout: *timeout_minutes
 - name: clean-sandbox
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/cleanSandbox/clean_and_patrol.sh
   image: python3.13
   schedule: "*/10 * * * *"
   emails: onfailure
+  timeout: *timeout_minutes
 - name: standardization
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/standardization/standardization.sh
   image: python3.13
   schedule: "54 23 * * *"
   emails: onfailure
+  timeout: &timeout_daily 3600
 - name: export-wd
   command: ~/venv/bin/python3 /data/project/urbanecmbot/11bots/cswiki/userbots/exportWikidataModule/export.py
   image: python3.13
   schedule: "54 9 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: add-preklad-ct
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/addPrekladCT/run.sh
   image: python3.13
   schedule: "14 12 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: wikidata-coor-import
   command: bash /data/project/urbanecmbot/11bots/wikidatawiki/userbots/wikidataCoorImport/run.sh
   image: python3.13
   schedule: "6 3 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: relikty
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/relikty/deletethem.sh
   image: python3.13
   schedule: "59 8 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: badprotecttemplates
   command: "pwb -family:wikipedia -lang:cs blockpageschecker -catr:'Údržba:Stránky s chybným použitím šablony o zamčení' -ns:0 -always"
   image: tool-pywikibot/pywikibot-scripts-stable:latest
   schedule: "26 3 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: ukoly-add-priority
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/ukoly/addPriority.sh
   image: python3.13
   schedule: "54 14 * * 1"
   emails: onfailure
+  timeout: &timeout_weekly 3600
 - name: ukoly-bez-podstranky
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/ukoly/bezPodstranky.sh
   image: python3.13
   schedule: "30 0 * * 1"
   emails: onfailure
+  timeout: *timeout_weekly
 - name: ukoly-bez-nadstranky
   command: ~/bin/sysopbot /data/project/urbanecmbot/11bots/cswiki/sysopbots/ukoly/bezNadstranky.py
   image: python3.13
   schedule: "40 0 * * 1"
   emails: onfailure
+  timeout: *timeout_weekly
 - name: ukoly-resolved
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/ukoly/resolved.sh
   image: python3.13
   schedule: "17 22 * * 0"
   emails: onfailure
+  timeout: *timeout_weekly
 - name: new-articles-portals
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/newarticlesPortals/newArticlesPortals.sh
   image: python3.13
   schedule: "14 * * * *"
   emails: onfailure
+  timeout: &timeout_hourly 1800
 - name: most-linked-disambigs
   command: ~/venv/bin/python3 /data/project/urbanecmbot/11bots/cswiki/userbots/mostLinkedDisambigs/mostLinkedDisambigs.py
   image: python3.13
   schedule: "42 16 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: most-linked-redirs
   command: ~/venv/bin/python3 /data/project/urbanecmbot/11bots/cswiki/userbots/mostLinkedRedirs/mostLinkedRedirs.py
   image: python3.13
   schedule: "42 16 1 * *"
   emails: onfailure
+  timeout: *timeout_weekly
 - name: archivebot
   command: "pwb -family:wikipedia -lang:cs archivebot Archivace"
   image: tool-pywikibot/pywikibot-scripts-stable:latest
   schedule: "14 22 * * 1"
   emails: onfailure
+  timeout: *timeout_weekly
 - name: did-you-know
   command: ~/venv/bin/python3 /data/project/urbanecmbot/11bots/cswiki/userbots/didYouKnow/did_you_know.py -current
   image: python3.13
   schedule: "18 23 * * 1"
   emails: onfailure
+  timeout: *timeout_weekly
 - name: autoprotect-daily
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/autoprotect/daily.sh
   image: python3.13
   schedule: "5 12 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: autoprotect-weekly
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/autoprotect/weekly.sh
   image: python3.13
   schedule: "10 12 * * 0"
   emails: onfailure
+  timeout: *timeout_weekly
 - name: patrol-autopatrolled
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/patrolTrusted/autopatrol.sh
   image: python3.13
   schedule: "13 * * * *"
   emails: onfailure
+  timeout: *timeout_hourly
 - name: patrol-autopatrolled-meta
   command: bash /data/project/urbanecmbot/11bots/metawiki/patrolAutopatrolled/autopatrol.sh
   image: python3.13
   schedule: "13 * * * *"
   emails: onfailure
+  timeout: *timeout_hourly
 - name: trusted-patrol-get-users
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/patrolTrusted/getUsers.sh
   image: python3.13
   schedule: "*/5 * * * *"
   emails: onfailure
+  timeout: *timeout_minutes
 - name: patrol-undo
   command: ~/venv/bin/python3 /data/project/urbanecmbot/11bots/cswiki/userbots/patrolTrusted/patrolUndo.py
   image: python3.13
   schedule: "*/3 * * * *"
   emails: onfailure
+  timeout: *timeout_minutes
 - name: patrol-dashboard
   command: ~/venv/bin/python3 /data/project/urbanecmbot/11bots/cswiki/userbots/patrolTrusted/patrolDashboard.py
   image: python3.13
   schedule: "*/5 * * * *"
   emails: onfailure
+  timeout: *timeout_minutes
 - name: patrol-fountain
   command: ~/venv/bin/python3 /data/project/urbanecmbot/11bots/cswiki/userbots/patrolTrusted/patrolFountain.py
   image: python3.13
   schedule: "*/5 * * * *"
   emails: onfailure
+  timeout: *timeout_minutes
 - name: mark-students
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/markStudents/cache.sh
   image: python3.13
   schedule: "23 * * * *"
   emails: onfailure
+  timeout: *timeout_hourly
 - name: mark-socks
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/markSocks/updateCache.sh
   image: python3.13
   schedule: "23 * * * *"
   emails: onfailure
+  timeout: *timeout_hourly
 - name: purge-konec-mazani
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/purgeKonecMazani/purgeKonecMazani.sh
   image: python3.13
   schedule: "13 * * * *"
   emails: onfailure
+  timeout: *timeout_hourly
 - name: empty-talkpages
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/emptyTalkpages/emptyTalkpages.sh
   image: python3.13
   schedule: "47 23 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: empty-course-pages
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/emptyCoursePages/emptyCoursePages.sh
   image: python3.13
   schedule: "50 23 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: fa-deadlink
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/faDeadlink/faDeadlink.sh
   image: python3.13
   schedule: "40 14 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: seniori-articles
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/senioriArticles/senioriArticles.sh
   image: python3.13
   schedule: "57 13 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: zamky-hrady-bot
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/zamkyHradyBot/zamkyHradyBot.sh
   image: python3.13
   schedule: "17 8 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: neklavesove-znaky-bot
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/neklavesoveZnakyBot/neklavesoveZnakyBot.sh
   image: python3.13
   schedule: "17 9 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: orphan
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/orphan/orphan.sh
   image: python3.13
   schedule: "50 16 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: wiki-speedy-delete
   command: bash /data/project/urbanecmbot/11bots/metawiki/deletedEverywhere/deletedEverywhere.sh
   image: python3.13
   schedule: "0 */2 * * *"
   emails: onfailure
+  timeout: *timeout_hourly
 - name: edit-patrol-sorter
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/editpatrolMaintainer/editpatrolMaintainer.sh
   image: python3.13
   schedule: "13 14 * * *"
   emails: onfailure
+  timeout: *timeout_daily
 - name: cswiki-broken-redirects
   command: ~/bin/sysopbot ~/pwb/pwb.py redirect -delete -always br
   image: python3.13
   emails: onfailure
   schedule: "56 10 * * 3"
+  timeout: *timeout_weekly
 - name: patrol-trusted
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/patrolTrusted/patrolTrusted.sh
   continuous: true
