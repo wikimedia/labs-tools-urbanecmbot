@@ -83,7 +83,7 @@
 - name: ukoly-resolved
   command: bash /data/project/urbanecmbot/11bots/cswiki/sysopbots/ukoly/resolved.sh
   image: python3.13
-  schedule: "0 0 * * 1"
+  schedule: "17 22 * * 0"
   emails: onfailure
 - name: new-articles-portals
   command: bash /data/project/urbanecmbot/11bots/cswiki/userbots/newarticlesPortals/newArticlesPortals.sh
